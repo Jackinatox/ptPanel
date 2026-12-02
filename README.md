@@ -41,6 +41,16 @@ An alternative file write endpoint that accepts `file` and `content` as JSON bod
 
 ---
 
+### Application API — Server Ports
+
+Gives a server the ports its game needs in one locked transaction: allocations (optionally consecutive), allocation limit, notes and the startup variables holding the port numbers. Unlike the client API it also works while the server is still installing. Returns `503 NoFreePortsAvailableException` when the node has no suitable free ports.
+
+| Method | Endpoint                                  | Description                                                      |
+| ------ | ----------------------------------------- | ---------------------------------------------------------------- |
+| `POST` | `/api/application/servers/{server}/ports` | Assign and label ports: `{ count, consecutive, primary_notes, ports: [{ notes, env_variable }] }` |
+
+---
+
 # Pterodactyl Panel
 
 Pterodactyl® is a free, open-source game server management panel built with PHP, React, and Go. Designed with security
